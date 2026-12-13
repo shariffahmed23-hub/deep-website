@@ -1,0 +1,381 @@
+!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DEEP — A place to talk</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #10131c;
+
+    color: white;
+
+}
+
+header {
+
+    padding: 22px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #292e3c;
+
+}
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    color: #a99cff;
+
+}
+
+main {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 45px 20px;
+
+}
+
+.hero {
+
+    text-align: center;
+
+    padding: 55px 10px;
+
+}
+
+.hero h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 15px;
+
+}
+
+.hero p {
+
+    color: #aeb4c4;
+
+    line-height: 1.7;
+
+}
+
+button {
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 15px 22px;
+
+    background: #8977f5;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background: #7562e5;
+
+}
+
+#write {
+
+    display: none;
+
+    margin-top: 35px;
+
+    background: #1a1f2c;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+}
+
+#write:target {
+
+    display: block;
+
+}
+
+input, textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin: 10px 0;
+
+    border: 1px solid #343b4d;
+
+    border-radius: 8px;
+
+    background: #10131c;
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+textarea {
+
+    min-height: 150px;
+
+    resize: vertical;
+
+}
+
+h2 {
+
+    margin-top: 45px;
+
+}
+
+.post {
+
+    background: #1a1f2c;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    margin: 15px 0;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.post small {
+
+    color: #a99cff;
+
+}
+
+.note {
+
+    color: #9da5b8;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">DEEP.</div>
+
+    <div>Anonymous community</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <h1>A place to be heard.</h1>
+
+    <p>
+
+        Sometimes you just need somewhere to talk.
+
+        Share what's on your mind, listen to others,
+
+        and remember you're not alone.
+
+    </p>
+
+    <a href="#write">
+
+        <button>Start a conversation</button>
+
+    </a>
+
+</section>
+
+<section id="write">
+
+    <h2>What's on your mind?</h2>
+
+    <form id="postForm">
+
+        <input
+
+            id="displayName"
+
+            type="text"
+
+            maxlength="30"
+
+            placeholder="Name (optional)"
+
+        >
+
+        <textarea
+
+            id="message"
+
+            maxlength="2000"
+
+            placeholder="Write what's on your mind..."
+
+            required
+
+        ></textarea>
+
+        <button type="submit">Post conversation</button>
+
+    </form>
+
+    <p class="note">
+
+        You can post without entering a name.
+
+    </p>
+
+</section>
+
+<section id="conversations">
+
+    <h2>Community conversations</h2>
+
+    <div id="feed"></div>
+
+    <p class="note">
+
+        This is a local prototype. Posts are saved only in
+
+        this browser and are not shared with other visitors.
+
+    </p>
+
+</section>
+
+</main>
+
+<script>
+
+const form = document.getElementById("postForm");
+
+const feed = document.getElementById("feed");
+
+let posts = JSON.parse(
+
+    localStorage.getItem("deep_posts") || "[]"
+
+);
+
+function displayPosts() {
+
+    feed.innerHTML = "";
+
+    posts.forEach(function(post) {
+
+        const card = document.createElement("article");
+
+        card.className = "post";
+
+        const author = document.createElement("small");
+
+        author.textContent = post.name;
+
+        const message = document.createElement("p");
+
+        message.textContent = post.message;
+
+        card.appendChild(author);
+
+        card.appendChild(message);
+
+        feed.appendChild(card);
+
+    });
+
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+
+        document.getElementById("displayName").value.trim()
+
+        || "Anonymous";
+
+    const message =
+
+        document.getElementById("message").value.trim();
+
+    if (!message) return;
+
+    posts.unshift({
+
+        name: name,
+
+        message: message
+
+    });
+
+    localStorage.setItem("deep_posts", JSON.stringify(posts));
+
+    form.reset();
+
+    displayPosts();
+
+    location.hash = "conversations";
+
+});
+
+displayPosts();
+
+</script>
+
+</body>
+
+	</html
