@@ -378,4 +378,10 @@ displayPosts();
 
 </body>
 
-	</html
+	</html 
+function openConversation() {
+    document.getElementById("write").style.display = "block";
+    document.getElementById("write").scrollIntoView({
+        behavior: "smooth"
+    });
+}
